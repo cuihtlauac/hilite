@@ -1,8 +1,11 @@
 module Options = struct
-  type t = { ocaml_mdx_syntax : bool }
+  type t = { ocaml_mdx_syntax : bool; ocaml_mdx_locations : bool }
 
-  let default = { ocaml_mdx_syntax = false }
-  let set_ocaml_mdx_syntax ocaml_mdx_syntax _ = { ocaml_mdx_syntax }
+  let default = { ocaml_mdx_syntax = false; ocaml_mdx_locations = false }
+  let set_ocaml_mdx_syntax ocaml_mdx_syntax t = { t with ocaml_mdx_syntax }
+
+  let set_ocaml_mdx_locations ocaml_mdx_locations t =
+    { t with ocaml_mdx_locations }
 end
 
 module String = struct
@@ -116,6 +119,14 @@ let transform ?(options = Options.default) ?(skip_unknown_languages = true)
                    (try Some (List.hd code) with Failure _ -> None)
                  |> Option.value ~default:false
             in
+            let locations =
+              if apply_mdx && options.ocaml_mdx_locations then
+                Mdx_location.plan code
+              else None
+            in
+            let code =
+              match locations with Some (kept, _, _) -> kept | None -> code
+            in
             let no_hash_code =
               if apply_mdx then
                 List.map
@@ -180,6 +191,12 @@ let transform ?(options = Options.default) ?(skip_unknown_languages = true)
                           else line ^ delim)
                         lines
                       |> String.concat ""
+                    in
+                    let html =
+                      match locations with
+                      | Some (_, ranges, locations) ->
+                          Mdx_location.mark ~ranges ~locations html
+                      | None -> html
                     in
                     let h = Cmarkit.Block_line.list_of_string html in
                     `Map (Some (Cmarkit.Block.Html_block (h, meta)))

@@ -22,6 +22,21 @@ module Options : sig
       ]}
 
       It will try to strip out the [#] character for better highlighting. *)
+
+  val set_ocaml_mdx_locations : bool -> t -> t
+  (** Turn on or off the marking of locations in OCaml MDX syntax. The toplevel
+      prints the location of an error, a warning or an alert as a line such as
+      [Line 1, characters 4-7:]. This option wraps that line in an
+      [ocaml-mdx-location] span, and the characters it locates in
+      [ocaml-mdx-located] spans, so that a stylesheet can underline the
+      characters and hide the line from view (but not from screen readers), as
+      the toplevel does in a terminal. The text of the block does not change. A
+      phrase with more than one location is left as it is.
+
+      mdx up to 2.7.0 records columns one too high (realworldocaml/mdx#492): in
+      sessions it recorded, the marks sit one character to the right.
+
+      It has no effect unless {!set_ocaml_mdx_syntax} is on. *)
 end
 
 val transform :

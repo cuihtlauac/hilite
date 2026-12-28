@@ -3,7 +3,8 @@
    a location it could not print (outside the phrase, past the line, empty,
    after two phrases on one line) or a shortened message. *)
 
-let options = Hilite_markdown.Options.(set_ocaml_mdx_syntax true default)
+let mdx = Hilite_markdown.Options.(set_ocaml_mdx_syntax true default)
+let options = Hilite_markdown.Options.set_ocaml_mdx_locations true mdx
 
 let render ?(options = options) lines =
   Cmarkit.Doc.of_string ("```ocaml\n" ^ String.concat "\n" lines ^ "\n```\n")
@@ -170,4 +171,11 @@ let () =
       "         int";
     ];
   show "two phrases on one line"
-    [ "# let a = 1;; y;;"; "Line 1, characters 0-1:"; "Error: Unbound value y" ]
+    [ "# let a = 1;; y;;"; "Line 1, characters 0-1:"; "Error: Unbound value y" ];
+  print_string (render ~options:mdx type_error);
+  show ~options:mdx "option off" type_error;
+  show
+    ~options:
+      Hilite_markdown.Options.(
+        set_ocaml_mdx_locations true default |> set_ocaml_mdx_syntax true)
+    "options set in either order" type_error

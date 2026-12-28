@@ -1,56 +1,56 @@
-<pre><code><span class='ocaml-mdx-hash'>#</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>1</span><span class='ocaml-source'> </span><span class='ocaml-keyword-operator'>+</span><span class='ocaml-source'> </span><span class='ocaml-string-quoted-double'>&quot;</span><span class='ocaml-string-quoted-double'>a</span><span class='ocaml-string-quoted-double'>&quot;</span><span class='ocaml-keyword-other-ocaml punctuation-separator-terminator punctuation-separator'>;</span><span class='ocaml-keyword-other-ocaml punctuation-separator-terminator punctuation-separator'>;</span><span class='ocaml-source'>
-</span><span class='ocaml-constant-language-capital-identifier'>Line</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>1</span><span class='ocaml-keyword-other-ocaml punctuation-comma punctuation-separator'>,</span><span class='ocaml-source'> </span><span class='ocaml-source'>characters</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>4</span><span class='ocaml-keyword-operator'>-</span><span class='ocaml-constant-numeric-decimal-integer'>7</span><span class='ocaml-keyword-other-ocaml punctuation-other-colon punctuation'>:</span><span class='ocaml-source'>
-</span><span class='ocaml-constant-language-capital-identifier'>Error</span><span class='ocaml-keyword-other-ocaml punctuation-other-colon punctuation'>:</span><span class='ocaml-source'> </span><span class='ocaml-constant-language-capital-identifier'>This</span><span class='ocaml-source'> </span><span class='ocaml-source'>constant</span><span class='ocaml-source'> </span><span class='ocaml-source'>has</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>type</span><span class='ocaml-source'> </span><span class='ocaml-support-type'>string</span><span class='ocaml-source'> </span><span class='ocaml-source'>but</span><span class='ocaml-source'> </span><span class='ocaml-source'>an</span><span class='ocaml-source'> </span><span class='ocaml-source'>expression</span><span class='ocaml-source'> </span><span class='ocaml-source'>was</span><span class='ocaml-source'> </span><span class='ocaml-source'>expected</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>of</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>type</span><span class='ocaml-source'>
+<pre><code><span class='ocaml-mdx-hash'>#</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>1</span><span class='ocaml-source'> </span><span class='ocaml-keyword-operator'>+</span><span class='ocaml-source'> </span><span class='ocaml-string-quoted-double'><span class='ocaml-mdx-located'>&quot;</span></span><span class='ocaml-string-quoted-double'><span class='ocaml-mdx-located'>a</span></span><span class='ocaml-string-quoted-double'><span class='ocaml-mdx-located'>&quot;</span></span><span class='ocaml-keyword-other-ocaml punctuation-separator-terminator punctuation-separator'>;</span><span class='ocaml-keyword-other-ocaml punctuation-separator-terminator punctuation-separator'>;</span><span class='ocaml-source'>
+<span class='ocaml-mdx-location'>Line 1, characters 4-7:
+</span></span><span class='ocaml-constant-language-capital-identifier'>Error</span><span class='ocaml-keyword-other-ocaml punctuation-other-colon punctuation'>:</span><span class='ocaml-source'> </span><span class='ocaml-constant-language-capital-identifier'>This</span><span class='ocaml-source'> </span><span class='ocaml-source'>constant</span><span class='ocaml-source'> </span><span class='ocaml-source'>has</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>type</span><span class='ocaml-source'> </span><span class='ocaml-support-type'>string</span><span class='ocaml-source'> </span><span class='ocaml-source'>but</span><span class='ocaml-source'> </span><span class='ocaml-source'>an</span><span class='ocaml-source'> </span><span class='ocaml-source'>expression</span><span class='ocaml-source'> </span><span class='ocaml-source'>was</span><span class='ocaml-source'> </span><span class='ocaml-source'>expected</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>of</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>type</span><span class='ocaml-source'>
 </span><span class='ocaml-source'>         </span><span class='ocaml-support-type'>int</span><span class='ocaml-source'>
 </span></code></pre>
 == type error
-# 1 + "a";;
-Line 1, characters 4-7:
+# 1 + <<"a">>;;
+{{Line 1, characters 4-7:}}
 Error: This constant has type string but an expression was expected of type
          int
 
 == warning, then a value
-# let g ?(x = 0) = x;;
-Line 1, characters 8-9:
+# let g ?(<<x>> = 0) = x;;
+{{Line 1, characters 8-9:}}
 Warning 16 [unerasable-optional-argument]: this optional argument cannot be erased.
 
 val g : ?x:int -> int = <fun>
 
 == columns count bytes
-# 1 + "é";;
-Line 1, characters 4-8:
+# 1 + <<"é">>;;
+{{Line 1, characters 4-8:}}
 Error: This constant has type string but an expression was expected of type
          int
 
 == escaped characters in the range
-# 1 + "<&>";;
-Line 1, characters 4-9:
+# 1 + <<"<&>">>;;
+{{Line 1, characters 4-9:}}
 Error: x
 
 == location on a continuation line
 # if true then
     print_endline "A";
     print_endline "C"
-  else
+  <<else>>
     print_endline "B";;
-Line 4, characters 2-6:
+{{Line 4, characters 2-6:}}
 Error: Syntax error
 
 == range over several lines
 # let x : int =
-  "a" ^
-  "b";;
-Lines 2-3, characters 2-5:
+  <<"a" ^>>
+<<  "b">>;;
+{{Lines 2-3, characters 2-5:}}
 Error: This expression has type string but an expression was expected of type
          int
 
 == several phrases
-# y;;
-Line 1, characters 0-1:
+# <<y>>;;
+{{Line 1, characters 0-1:}}
 Error: Unbound value y
 
-# let z = y;;
-Line 1, characters 8-9:
+# let z = <<y>>;;
+{{Line 1, characters 8-9:}}
 Error: Unbound value y
 
 == two locations in a phrase
@@ -94,4 +94,21 @@ Error: This constant has type string but an expression was expected of type
 # let a = 1;; y;;
 Line 1, characters 0-1:
 Error: Unbound value y
+
+<pre><code><span class='ocaml-mdx-hash'>#</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>1</span><span class='ocaml-source'> </span><span class='ocaml-keyword-operator'>+</span><span class='ocaml-source'> </span><span class='ocaml-string-quoted-double'>&quot;</span><span class='ocaml-string-quoted-double'>a</span><span class='ocaml-string-quoted-double'>&quot;</span><span class='ocaml-keyword-other-ocaml punctuation-separator-terminator punctuation-separator'>;</span><span class='ocaml-keyword-other-ocaml punctuation-separator-terminator punctuation-separator'>;</span><span class='ocaml-source'>
+</span><span class='ocaml-constant-language-capital-identifier'>Line</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>1</span><span class='ocaml-keyword-other-ocaml punctuation-comma punctuation-separator'>,</span><span class='ocaml-source'> </span><span class='ocaml-source'>characters</span><span class='ocaml-source'> </span><span class='ocaml-constant-numeric-decimal-integer'>4</span><span class='ocaml-keyword-operator'>-</span><span class='ocaml-constant-numeric-decimal-integer'>7</span><span class='ocaml-keyword-other-ocaml punctuation-other-colon punctuation'>:</span><span class='ocaml-source'>
+</span><span class='ocaml-constant-language-capital-identifier'>Error</span><span class='ocaml-keyword-other-ocaml punctuation-other-colon punctuation'>:</span><span class='ocaml-source'> </span><span class='ocaml-constant-language-capital-identifier'>This</span><span class='ocaml-source'> </span><span class='ocaml-source'>constant</span><span class='ocaml-source'> </span><span class='ocaml-source'>has</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>type</span><span class='ocaml-source'> </span><span class='ocaml-support-type'>string</span><span class='ocaml-source'> </span><span class='ocaml-source'>but</span><span class='ocaml-source'> </span><span class='ocaml-source'>an</span><span class='ocaml-source'> </span><span class='ocaml-source'>expression</span><span class='ocaml-source'> </span><span class='ocaml-source'>was</span><span class='ocaml-source'> </span><span class='ocaml-source'>expected</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>of</span><span class='ocaml-source'> </span><span class='ocaml-keyword-other'>type</span><span class='ocaml-source'>
+</span><span class='ocaml-source'>         </span><span class='ocaml-support-type'>int</span><span class='ocaml-source'>
+</span></code></pre>
+== option off
+# 1 + "a";;
+Line 1, characters 4-7:
+Error: This constant has type string but an expression was expected of type
+         int
+
+== options set in either order
+# 1 + <<"a">>;;
+{{Line 1, characters 4-7:}}
+Error: This constant has type string but an expression was expected of type
+         int
 
